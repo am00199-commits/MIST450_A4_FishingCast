@@ -1,0 +1,8 @@
+@model FishingTrip
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3"><label asp-for="LakeName" class="form-label"></label><input asp-for="LakeName" class="form-control" /><span asp-validation-for="LakeName" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Location" class="form-label"></label><input asp-for="Location" class="form-control" placeholder="Morgantown, WV" /><span asp-validation-for="Location" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="TripDate" class="form-label"></label><input asp-for="TripDate" class="form-control" /><span asp-validation-for="TripDate" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="TargetSpecies" class="form-label"></label><input asp-for="TargetSpecies" class="form-control" /><span asp-validation-for="TargetSpecies" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Notes" class="form-label"></label><textarea asp-for="Notes" class="form-control"></textarea><span asp-validation-for="Notes" class="text-danger"></span></div>
+<p class="text-muted">Enter a US city and state, such as Morgantown, WV. Coordinates are looked up automatically.</p>

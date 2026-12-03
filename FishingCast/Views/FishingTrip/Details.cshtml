@@ -1,0 +1,22 @@
+@model TripDetails
+@{ ViewData["Title"] = "Trip Details"; }
+<h1>@Model.Trip.LakeName</h1>
+<div class="card p-3 mb-4">
+<p><strong>City, State:</strong> @Model.Trip.Location</p>
+<p><strong>Date:</strong> @Model.Trip.TripDate.ToShortDateString()</p>
+<p><strong>Target species:</strong> @Model.Trip.TargetSpecies</p>
+<p><strong>Notes:</strong> @Model.Trip.Notes</p>
+</div>
+<p class="text-muted">Weather is for the selected city, not the exact fishing spot.</p>
+<h2>NOAA / National Weather Service Forecast</h2>
+<p>@Model.Weather.Message</p>
+@foreach (var period in Model.Weather.Periods) {
+<div class="card p-3 mb-3"><h3 class="h5">@period.Name</h3>
+<p><strong>Temperature:</strong> @period.Temperature</p>
+<p><strong>Wind:</strong> @period.Wind</p>
+<p><strong>Precipitation chance:</strong> @period.Precipitation</p>
+<p>@period.Conditions</p></div>
+}
+<p>Source: <a href="https://www.weather.gov/">National Weather Service (NOAA)</a></p>
+<a asp-action="Edit" asp-route-id="@Model.Trip.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to Trips</a>

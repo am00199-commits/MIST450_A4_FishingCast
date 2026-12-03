@@ -1,0 +1,43 @@
+@model Suggestion
+@{ ViewData["Title"] = "Fishing Suggestions"; }
+
+<div class="container card px-5 py-3 shadow-lg">
+    <h1>Fishing Bait Suggestions</h1>
+    <p>Enter a city and state to get bait suggestions based on the next NOAA forecast period.</p>
+    <form asp-action="Index" method="post">
+        <div class="row mb-3">
+            <label asp-for="Location" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="Location" class="form-control" placeholder="Morgantown, WV" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <button type="submit" class="btn btn-outline-success">Get Suggestions</button>
+        </div>
+    </form>
+    @if (Model.Weather != null)
+    {
+        <hr />
+        <h2>NOAA Weather Forecast</h2>
+        <p>@Model.Weather.Message</p>
+        @foreach (var period in Model.Weather.Periods)
+        {
+            <h3 class="h5">@period.Name</h3>
+            <p><strong>Temperature:</strong> @period.Temperature</p>
+            <p><strong>Wind:</strong> @period.Wind</p>
+            <p><strong>Precipitation:</strong> @period.Precipitation</p>
+            <p>@period.Conditions</p>
+        }
+        @if (Model.Bait != null)
+        {
+            <h2>Recommended Bait</h2>
+            <p>@Model.Bait</p>
+            <p class="text-muted">General freshwater suggestions based on forecast air temperature and conditions, not water temperature or fish activity.</p>
+        }
+        <p>Source: <a href="https://www.weather.gov/">National Weather Service</a></p>
+    }
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

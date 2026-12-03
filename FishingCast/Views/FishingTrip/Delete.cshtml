@@ -1,0 +1,8 @@
+@model FishingTrip
+@{ ViewData["Title"] = "Delete Fishing Trip"; }
+<h1>Delete Fishing Trip</h1>
+<p>Are you sure you want to delete your trip to <strong>@Model.LakeName</strong> on @Model.TripDate.ToShortDateString()?</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+<button type="submit" class="btn btn-danger">Delete</button>
+<a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

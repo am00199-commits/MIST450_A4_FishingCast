@@ -1,0 +1,10 @@
+@model FishingTrip
+@{ ViewData["Title"] = "Add Fishing Trip"; }
+<div class="card shadow-sm p-4 mx-auto" style="max-width: 720px;">
+<h1>Add Fishing Trip</h1>
+<form asp-action="Create" method="post">
+<partial name="_TripForm" model="Model" />
+<button type="submit" class="btn btn-success">Save</button>
+<a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
